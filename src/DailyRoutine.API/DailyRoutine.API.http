@@ -1,0 +1,6 @@
+@DailyRoutine.API_HostAddress = http://localhost:5082
+
+GET {{DailyRoutine.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
