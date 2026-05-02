@@ -117,7 +117,7 @@ public static class DbSeeder
                 Amount = 5000m,
                 Type = FinanceType.Income,
                 Category = "Salary",
-                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1),
+                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1, 0, 0, 0, DateTimeKind.Utc),
                 UserId = user.Id
             },
             new()
@@ -126,7 +126,7 @@ public static class DbSeeder
                 Amount = 1200m,
                 Type = FinanceType.Expense,
                 Category = "Housing",
-                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 5),
+                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 5, 0, 0, 0, DateTimeKind.Utc),
                 UserId = user.Id
             },
             new()
@@ -135,7 +135,7 @@ public static class DbSeeder
                 Amount = 50m,
                 Type = FinanceType.Expense,
                 Category = "Technology",
-                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 10),
+                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 10, 0, 0, 0, DateTimeKind.Utc),
                 UserId = user.Id
             },
             new()
@@ -144,7 +144,7 @@ public static class DbSeeder
                 Amount = 800m,
                 Type = FinanceType.Income,
                 Category = "Freelance",
-                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 15),
+                Date = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 15, 0, 0, 0, DateTimeKind.Utc),
                 UserId = user.Id
             }
         };
