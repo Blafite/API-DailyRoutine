@@ -161,11 +161,67 @@ On first run, the database is seeded with:
 - 1 demo user (`demo@dailyroutine.com` / `Demo@123`)
 - 1 goal, 1 project, 5 tasks, 4 finance entries, 3 habits with logs
 
+## AWS Deployment
+
+This API is designed to run on AWS. Recommended setup:
+
+### Database: Amazon RDS for PostgreSQL
+
+1. Create an RDS PostgreSQL instance (or Aurora PostgreSQL for high availability):
+   ```
+   Engine: PostgreSQL 14+
+   Instance class: db.t3.micro (free tier) or db.t3.small+
+   Storage: 20 GB gp3
+   ```
+
+2. Update the connection string with your RDS endpoint:
+   ```json
+   {
+     "ConnectionStrings": {
+       "DefaultConnection": "Host=your-instance.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com;Port=5432;Database=dailyroutine;Username=postgres;Password=your-rds-password;SSL Mode=Require;Trust Server Certificate=true"
+     }
+   }
+   ```
+
+3. Run migrations against the RDS instance:
+   ```bash
+   dotnet ef database update --project src/DailyRoutine.Infrastructure --startup-project src/DailyRoutine.API
+   ```
+
+### Hosting Options
+
+| Service | Best For | Notes |
+|---------|----------|-------|
+| **ECS Fargate** | Containerized deployment | Serverless containers, auto-scaling |
+| **Elastic Beanstalk** | Simplest setup | Managed .NET platform, quick deploy |
+| **App Runner** | Container from source | Auto-build and deploy from GitHub |
+| **Lambda + API Gateway** | Cost optimization | Pay-per-request, requires adapter |
+
+### Environment Variables (Production)
+
+In production, use environment variables or AWS Secrets Manager instead of `appsettings.json`:
+
+```bash
+ConnectionStrings__DefaultConnection="Host=...;Port=5432;Database=dailyroutine;..."
+Jwt__Key="your-production-secret-key-min-32-chars"
+Jwt__Issuer="DailyRoutine"
+Jwt__Audience="DailyRoutineApp"
+```
+
+### Security Checklist for Production
+
+- [ ] Replace JWT key with a strong, unique secret (use AWS Secrets Manager)
+- [ ] Restrict CORS to your frontend domain only
+- [ ] Enable HTTPS only (disable HTTP)
+- [ ] Set RDS to private subnet (no public access)
+- [ ] Use IAM database authentication or Secrets Manager for DB credentials
+- [ ] Enable RDS automated backups and encryption at rest
+
 ## Tech Stack
 
 - .NET 8 Web API
 - Entity Framework Core 8
-- PostgreSQL (Npgsql)
+- PostgreSQL (Npgsql) — AWS RDS / Aurora compatible
 - BCrypt.Net (password hashing)
 - JWT Bearer Authentication
 - Swagger/OpenAPI (Swashbuckle)
